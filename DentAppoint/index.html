@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DentAlign - Dental Appointment System </title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css?family=Poppins" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><i class="fa-solid fa-tooth"></i> DentAlign</div>
+      <nav id="nav-links">
+        
+      </nav>
+    </div>
+    
+  </header>
+  <main class="container">
+    <!-- Landing / Home -->
+    <section id="home" class="card center-card">
+      <h1>Welcome to DentAlign</h1>
+      <p class="muted">Simple web-based dental appointment booking demo (local only)</p>
+      <div class="actions">
+        <button id="btn-show-register" class="btn">Sign up</button>
+        <button id="btn-show-login" class="btn btn-ghost">Sign in</button>
+        <button id="btn-show-admin-login" class="btn btn-outline">Admin</button>
+      </div>
+    </section>
+
+    <!-- Register -->
+    <section id="register" class="card hidden">
+      <h2>Create an account</h2>
+      <form id="form-register" class="form">
+        <label>
+          Full name
+          <input type="text" id="reg-name" placeholder="Juan Dela Cruz" required />
+        </label>
+        <label>
+          Email
+          <input type="email" id="reg-email" placeholder="you@example.com" required />
+        </label>
+        <label>
+          Contact Number
+          <input type="text" id="reg-phone" placeholder="+63 999 888 7777" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="reg-password" placeholder="••••••••" required />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Register</button>
+          <button type="button" class="btn btn-ghost" id="btn-register-back">Back</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Login (patient) -->
+    <section id="login" class="card hidden">
+      <h2>Sign in</h2>
+      <form id="form-login" class="form">
+        <label>
+          Email
+          <input type="email" id="login-email" placeholder="you@example.com" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="login-password" placeholder="••••••" required />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Login</button>
+          <button type="button" class="btn btn-ghost" id="btn-login-back">Back</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Admin Login -->
+    <section id="admin-login" class="card hidden">
+      <h2>Admin Sign in</h2>
+      <form id="form-admin-login" class="form">
+        <label>
+          Email
+          <input type="email" id="admin-email" value="admin@clinic" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="admin-password" value="admin123" required />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Admin Login</button>
+          <button type="button" class="btn btn-ghost" id="btn-admin-back">Back</button>
+        </div>
+      </form>
+      <p class="muted small">Default admin: <strong>admin@clinic</strong> / <strong>admin123</strong></p>
+    </section>
+
+    <!-- Patient Dashboard -->
+    <section id="patient-dashboard" class="card hidden">
+      <div class="dashboard-header">
+        <h2>Welcome, <span id="patient-name"></span></h2>
+        <div>
+          <button id="btn-open-book" class="btn">Book Appointment</button>
+          <button id="btn-logout" class="btn btn-ghost">Logout</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <h3>Upcoming Appointments</h3>
+          <ul id="upcoming-list" class="list"></ul>
+        </div>
+        <div class="panel">
+          <h3>Appointment History</h3>
+          <ul id="history-list" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Page -->
+    <section id="booking" class="card hidden">
+      <h2>Book Appointment</h2>
+      <form id="form-book" class="form">
+        <label>
+          Service
+          <select id="book-service" required></select>
+        </label>
+        <label>
+          Dentist
+          <select id="book-dentist" required></select>
+        </label>
+        <label>
+          Date
+          <input type="date" id="book-date" required />
+        </label>
+        <label>
+          Time
+          <select id="book-time" required></select>
+        </label>
+        <label>
+          Notes (optional)
+          <input type="text" id="book-notes" placeholder="e.g. preference or brief complaint" />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Request Booking</button>
+          <button type="button" class="btn btn-ghost" id="btn-book-back">Back</button>
+        </div>
+      </form>
+      <p class="muted small">Status: new bookings are marked <strong>Pending</strong> until admin approves.</p>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-dashboard" class="card hidden">
+      <div class="dashboard-header">
+        <h2>Admin Dashboard</h2>
+        <div>
+          <button id="btn-admin-logout" class="btn btn-ghost">Logout</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="panel wide">
+          <h3>Appointment Requests</h3>
+          <ul id="admin-pending-list" class="list"></ul>
+        </div>
+
+        <div class="panel">
+          <h3>Services</h3>
+          <div class="inline">
+            <input id="new-service-name" placeholder="New service name" />
+            <button id="btn-add-service" class="btn small">Add</button>
+          </div>
+          <ul id="service-list" class="list"></ul>
+        </div>
+
+        <div class="panel">
+          <h3>Dentists</h3>
+          <div class="inline">
+            <input id="new-dentist-name" placeholder="Dentist name" />
+            <button id="btn-add-dentist" class="btn small">Add</button>
+          </div>
+          <ul id="dentist-list" class="list"></ul>
+        </div>
+      </div>
+<br>
+      <div class="panel">
+        <h3>All Appointments</h3>
+        <ul id="admin-all-list" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- Simple Footer -->
+    <footer class="footer hidden" id="footer">
+      <div class="container">
+        <small></small>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0f2f3d;
+  --color-soft: #4a6470;
+  --color-line: #cfdfe2;
+  --color-mist: #edf5f6;
+  --color-enamel: #ffffff;
+  --color-petrol: #0a5f73;
+  --color-petrol-deep: #084a5a;
+  --color-aqua: #27c4d6;
+  --color-gum: #f4b9b0;
+  --color-gum-soft: #fdeeeb;
+  --color-danger: #a8322a;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-head), var(--font-body), sans-serif;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  body { background: var(--color-mist); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.55; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+  h1 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); }
+  h2 { font-size: 1.3125rem; }
+  h3 { font-size: 1.0625rem; }
+  button, [role="button"], summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-aqua); outline-offset: 2px; border-radius: 6px; }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.125rem;
+    border-radius: 0.625rem; border: 1px solid transparent; font-weight: 600; text-align: center;
+    transition: background-color 160ms var(--ease-out), border-color 160ms, color 160ms, transform 100ms;
+  }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.55; }
+  .btn-primary { background: var(--color-petrol); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--color-petrol-deep); }
+  .btn-quiet { background: var(--color-enamel); border-color: #9fb9c0; color: var(--color-ink); }
+  .btn-quiet:hover:not(:disabled) { border-color: var(--color-petrol); color: var(--color-petrol); }
+  .btn-danger { background: var(--color-enamel); border-color: #dba9a4; color: var(--color-danger); }
+  .btn-danger:hover:not(:disabled) { background: #fdf1ef; border-color: var(--color-danger); }
+  .btn-small { min-height: 2.5rem; padding: 0.25rem 0.75rem; font-size: 0.9375rem; }
+  .link { color: var(--color-petrol); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .link:hover { text-decoration-thickness: 2px; }
+  .input {
+    width: 100%; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 1px solid #8fabb3; border-radius: 0.5rem; background: #fff; color: var(--color-ink);
+    transition: border-color 160ms, box-shadow 160ms;
+  }
+  .input:hover { border-color: var(--color-petrol); }
+  .input[aria-invalid="true"] { border-color: var(--color-danger); box-shadow: 0 0 0 1px var(--color-danger); }
+  textarea.input { min-height: 6rem; resize: vertical; }
+  .panel { background: var(--color-enamel); border: 1px solid var(--color-line); border-radius: 0.875rem; padding: clamp(1rem, 0.6rem + 1.4vw, 1.5rem); }
+  .badge { display: inline-flex; align-items: center; gap: 0.3125rem; padding: 0.125rem 0.5rem; border-radius: 0.375rem; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+  .choice { display: block; position: relative; border: 1px solid #a9c0c6; border-radius: 0.625rem; background: #fff; padding: 0.75rem 0.875rem; cursor: pointer; transition: border-color 160ms, background-color 160ms, box-shadow 160ms; }
+  .choice:hover { border-color: var(--color-petrol); }
+  .choice:has(:checked) { border-color: var(--color-petrol); background: #e3f3f5; box-shadow: 0 0 0 1px var(--color-petrol); }
+  .choice:has(:focus-visible) { outline: 3px solid var(--color-aqua); outline-offset: 2px; }
+  .choice:has(:disabled) { cursor: not-allowed; background: #f3f7f8; color: var(--color-soft); border-color: var(--color-line); }
+  .choice input[type="radio"] { position: absolute; opacity: 0; inset: 0; }
+  .nav-link { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-weight: 600; color: var(--color-soft); transition: background-color 160ms, color 160ms; }
+  .nav-link:hover { color: var(--color-petrol); background: var(--color-mist); }
+  .nav-link[aria-current="page"] { color: var(--color-petrol-deep); background: #dceff2; }
+  .skeleton { background: linear-gradient(90deg, #dfeaec 25%, #eef5f6 50%, #dfeaec 75%); background-size: 200% 100%; border-radius: 0.625rem; animation: shimmer 1.4s linear infinite; }
+
+  dialog.modal, dialog.drawer { color: var(--color-ink); background: var(--color-enamel); border: 0; opacity: 0; transition: opacity 180ms, transform 220ms var(--ease-out), display 220ms allow-discrete, overlay 220ms allow-discrete; }
+  dialog.modal { margin: auto; width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; border-radius: 1rem; padding: 1.5rem; transform: translateY(12px); }
+  dialog.drawer { margin: 0 0 0 auto; width: min(20rem, 88vw); height: 100dvh; max-height: none; padding: 1rem; transform: translateX(100%); }
+  dialog.modal[open], dialog.drawer[open] { opacity: 1; transform: none; }
+  @starting-style { dialog.modal[open] { opacity: 0; transform: translateY(12px); } dialog.drawer[open] { opacity: 0; transform: translateX(100%); } }
+  dialog::backdrop { background: rgb(8 42 54 / 0.5); }
+
+  /* The time picker: fifteen start times laid out as an upper dental arch. */
+  .arch { position: relative; width: 100%; max-width: 27rem; aspect-ratio: 340 / 336; margin-inline: auto; }
+  .tooth { position: absolute; width: 12.6%; aspect-ratio: 1; min-width: 40px; translate: -50% -50%; display: grid; place-items: center; cursor: pointer; }
+  .tooth input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
+  .tooth i { position: absolute; inset: 1px; rotate: var(--turn); background: #fff; border: 1.5px solid var(--color-petrol); border-radius: 34% 34% 46% 46% / 30% 30% 56% 56%; transition: background-color 160ms, scale 180ms var(--ease-out), box-shadow 160ms; }
+  .tooth span { position: relative; pointer-events: none; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tooth:hover i { background: #d5f1f5; scale: 1.06; }
+  .tooth:has(:checked) i { background: var(--color-petrol); scale: 1.14; box-shadow: 0 4px 10px rgb(8 74 90 / 0.35); }
+  .tooth:has(:checked) { color: #fff; z-index: 1; }
+  .tooth:has(:focus-visible) i { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+  .tooth:has(:disabled) { cursor: not-allowed; color: #6d4a45; }
+  .tooth:has(:disabled) i { background: transparent; border: 1.5px dashed #c98d84; scale: 0.9; box-shadow: none; }
+  .tooth:has(:disabled) span { text-decoration: line-through; font-weight: 500; }
+
+  .toast { animation: toast-in 220ms var(--ease-out); }
+  .rise { animation: rise 240ms var(--ease-out); }
+}
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes erupt { from { opacity: 0; scale: 0.3; } }
+.arch-intro .tooth i, .arch-intro .tooth span { animation: erupt 380ms var(--ease-out) backwards; animation-delay: calc(var(--n) * 28ms + 120ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

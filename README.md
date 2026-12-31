@@ -1,5 +1,7 @@
 # DentAlign
 
+**Live demo:** https://dentalign-ebon.vercel.app
+
 A dental clinic website where patients book visits online and the clinic reviews each request. It includes an assistant that answers from clinic-approved documents and suggests real open times.
 
 See [PROGRESS.md](PROGRESS.md) for what is finished and what is still planned.

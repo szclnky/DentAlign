@@ -1,10 +1,10 @@
 # DentAlign progress
 
-**Overall: about 94%.** Updated December 31, 2026.
+**Overall: about 95%.** Updated December 31, 2026.
 
 **Current phase:** 10, QA and release
-**Current task:** push to GitHub (waiting for approval)
-**Next:** deploy to Vercel, test the live site
+**Current task:** deploy to Vercel
+**Next:** test the live site
 
 Statuses: NOT STARTED, IN PROGRESS, PENDING, ON HOLD, TESTING, BLOCKED, NEEDS REVISION, DONE. DONE means built and checked on this computer.
 
@@ -70,7 +70,7 @@ Statuses: NOT STARTED, IN PROGRESS, PENDING, ON HOLD, TESTING, BLOCKED, NEEDS RE
 - DONE: 33 automated tests, browser run of the patient and admin flows
 - DONE: README and setup guide
 - DONE: local commits
-- NOT STARTED: push to GitHub (needs approval)
+- DONE: pushed to GitHub on `feat/full-stack-rebuild`
 - NOT STARTED: deploy to Vercel (needs approval)
 - NOT STARTED: test the live site
 - NOT STARTED: clinic replaces the sample documents

@@ -142,3 +142,24 @@ test("insights add up", async () => {
     for (const s of [i.trend, i.services, i.hours, i.weekdays]) assert.equal(s.reduce((n, p) => n + p.value, 0), 1);
   }
 });
+
+test("busy AI service is retried, quota errors are not", async () => {
+  const { generateJson } = await import("../src/lib/ai/provider");
+  const realFetch = globalThis.fetch, { AI_PROVIDER, GEMINI_API_KEY } = process.env;
+  delete process.env.AI_PROVIDER;
+  process.env.GEMINI_API_KEY = "test";
+  try {
+    let calls = 0;
+    globalThis.fetch = (async () => (++calls < 3 ? new Response("", { status: 503 }) : Response.json({ candidates: [{ content: { parts: [{ text: '{"answer":"ok"}' }] } }] }))) as typeof fetch;
+    assert.deepEqual(await generateJson("s", [{ role: "user", content: "q" }]), { answer: "ok" });
+    assert.equal(calls, 3);
+    calls = 0;
+    globalThis.fetch = (async () => (calls++, new Response("", { status: 429 }))) as typeof fetch;
+    await assert.rejects(generateJson("s", [{ role: "user", content: "q" }]), { kind: "quota" });
+    assert.equal(calls, 1);
+  } finally {
+    globalThis.fetch = realFetch;
+    if (AI_PROVIDER === undefined) delete process.env.AI_PROVIDER; else process.env.AI_PROVIDER = AI_PROVIDER;
+    if (GEMINI_API_KEY === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = GEMINI_API_KEY;
+  }
+});

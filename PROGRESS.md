@@ -1,10 +1,10 @@
 # DentAlign progress
 
-**Overall: about 90%.** Updated December 31, 2026.
+**Overall: about 94%.** Updated December 31, 2026.
 
 **Current phase:** 10, QA and release
-**Current task:** connect and test the free Gemini key
-**Next:** push to GitHub, deploy to Vercel, test the live site
+**Current task:** push to GitHub (waiting for approval)
+**Next:** deploy to Vercel, test the live site
 
 Statuses: NOT STARTED, IN PROGRESS, PENDING, ON HOLD, TESTING, BLOCKED, NEEDS REVISION, DONE. DONE means built and checked on this computer.
 
@@ -14,10 +14,10 @@ Statuses: NOT STARTED, IN PROGRESS, PENDING, ON HOLD, TESTING, BLOCKED, NEEDS RE
 | 2 | Foundation | DONE |
 | 3 | Database and sign-in | DONE |
 | 4 | Appointments | DONE |
-| 5 | AI chatbot | TESTING |
-| 6 | Knowledge search (RAG) | TESTING |
-| 7 | AI appointment assistant | TESTING |
-| 8 | Admin insights | TESTING |
+| 5 | AI chatbot | DONE |
+| 6 | Knowledge search (RAG) | DONE |
+| 7 | AI appointment assistant | DONE |
+| 8 | Admin insights | DONE |
 | 9 | Design and interaction | DONE |
 | 10 | QA and release | IN PROGRESS |
 
@@ -46,28 +46,28 @@ Statuses: NOT STARTED, IN PROGRESS, PENDING, ON HOLD, TESTING, BLOCKED, NEEDS RE
 - DONE: chat page, history, suggestions, retry, limits
 - DONE: urgent and medical safety replies
 - DONE: Gemini connection, tested with simulated replies and errors
-- PENDING: test with the real Gemini service (needs a free key)
+- DONE: tested with the real Gemini service (free Flash-Lite model), with retries when it is busy
 
 ## 6. Knowledge search (RAG)
 - DONE: add, edit and remove documents, with text file loading
 - DONE: splitting, vector and keyword search, named sources, honest unknown answers
-- PENDING: check answer quality with real Gemini embeddings
+- DONE: search index built with real Gemini embeddings, sample questions checked
 
 ## 7. AI appointment assistant
 - DONE: understands service, date, time and dentist, and offers only real open times
 - DONE: patient must review and send the request
-- PENDING: check with the real Gemini service
+- DONE: booked from a real AI suggestion on the Supabase database
 
 ## 8. Admin insights
 - DONE: totals, trends, popular services, busy hours and days
-- PENDING: check the AI summary with the real Gemini service
+- DONE: AI summary request checked with the real Gemini service and sample numbers
 
 ## 9. Design and interaction
 - DONE: design system and tooth-shaped time picker
 - DONE: checked from 360 to 1920 pixels wide, by keyboard and with reduced motion
 
 ## 10. QA and release
-- DONE: 32 automated tests, browser run of the patient and admin flows
+- DONE: 33 automated tests, browser run of the patient and admin flows
 - DONE: README and setup guide
 - DONE: local commits
 - NOT STARTED: push to GitHub (needs approval)

@@ -13,19 +13,26 @@ export function aiMode(): AiMode {
   return process.env.NODE_ENV === "production" && process.env.DENTALIGN_LOCAL_DB !== "1" ? "off" : "mock";
 }
 
+// Flash-Lite, because the larger free Flash models took over 50 seconds to answer when measured.
 // Both are listed as free of charge on Gemini's free tier. If a quota runs out, calls fail:
 // nothing here ever switches to another model or a paid plan.
-const TEXT_MODEL = () => process.env.GEMINI_MODEL || "gemini-3.8-flash";
+const TEXT_MODEL = () => process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const EMBED_MODEL = "gemini-embedding-2";
 export const embeddingModel = () => (aiMode() === "gemini" ? EMBED_MODEL : "mock-hash");
 
 async function call(path: string, body: unknown, timeoutMs: number) {
   let res: Response;
+  const signal = AbortSignal.timeout(timeoutMs); // Covers every try together.
   try {
-    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${path}`, {
-      method: "POST", cache: "no-store", signal: AbortSignal.timeout(timeoutMs),
-      headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! }, body: JSON.stringify(body),
-    });
+    for (let retry = 0; ; retry++) {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${path}`, {
+        method: "POST", cache: "no-store", signal,
+        headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! }, body: JSON.stringify(body),
+      });
+      // The free service is often briefly busy. Quota errors (429) are never retried.
+      if ((res.status !== 503 && res.status !== 500) || retry === 3) break;
+      await new Promise((r) => setTimeout(r, 500 * 2 ** retry));
+    }
   } catch {
     throw new AiError("unavailable");
   }
@@ -42,7 +49,7 @@ export async function generateJson(system: string, turns: { role: "user" | "assi
     systemInstruction: { parts: [{ text: system }] },
     contents: turns.map((t) => ({ role: t.role === "user" ? "user" : "model", parts: [{ text: t.content }] })),
     generationConfig: { responseMimeType: "application/json", maxOutputTokens: 4096 },
-  }, 25_000);
+  }, 20_000);
   const parts: { text?: string; thought?: boolean }[] = data?.candidates?.[0]?.content?.parts ?? [];
   try {
     return JSON.parse(parts.filter((p) => !p.thought).map((p) => p.text ?? "").join(""));

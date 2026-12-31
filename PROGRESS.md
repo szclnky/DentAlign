@@ -70,7 +70,7 @@ Statuses: NOT STARTED, IN PROGRESS, PENDING, ON HOLD, TESTING, BLOCKED, NEEDS RE
 - DONE: 33 automated tests, browser run of the patient and admin flows
 - DONE: README and setup guide
 - DONE: local commits
-- DONE: pushed to GitHub on `feat/full-stack-rebuild`
+- DONE: pushed to GitHub, `main` holds the latest version
 - DONE: deployed to Vercel Hobby at https://dentalign-ebon.vercel.app
 - DONE: live site tested as a visitor and a patient, including the real AI assistant
 - PENDING: owner signs in to the live admin area and tries the AI summary

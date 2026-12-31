@@ -1,9 +1,9 @@
 # DentAlign progress
 
-**Overall: about 85%.** Updated December 31, 2026.
+**Overall: about 88%.** Updated December 31, 2026.
 
 **Current phase:** 10, QA and release
-**Current task:** connect the free Supabase database
+**Current task:** create the real administrator account
 **Next:** Gemini key, push to GitHub, deploy to Vercel, test the live site
 
 Statuses: NOT STARTED, IN PROGRESS, PENDING, ON HOLD, TESTING, BLOCKED, NEEDS REVISION, DONE. DONE means built and checked on this computer.
@@ -33,7 +33,8 @@ Statuses: NOT STARTED, IN PROGRESS, PENDING, ON HOLD, TESTING, BLOCKED, NEEDS RE
 - DONE: schema, migrations, starter data
 - DONE: sign-up, sign-in, sessions, roles, attempt limits
 - DONE: row-level security, tested with an outside role
-- PENDING: run the migration on Supabase (needs an account)
+- DONE: tables created on Supabase Free, booking rules tested there
+- PENDING: create the real administrator account
 
 ## 4. Appointments
 - DONE: availability, visit lengths, time off, past-date checks

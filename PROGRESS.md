@@ -1,10 +1,10 @@
 # DentAlign progress
 
-**Overall: about 98%.** Updated December 31, 2026.
+**Overall: about 99%.** Updated January 1, 2027.
 
 **Current phase:** 10, QA and release
-**Current task:** owner checks the live admin area at https://dentalign-ebon.vercel.app
-**Next:** replace the sample clinic information
+**Current task:** replace the sample clinic information (owner)
+**Next:** choose a stronger database password before real patients use the site
 
 Statuses: NOT STARTED, IN PROGRESS, PENDING, ON HOLD, TESTING, BLOCKED, NEEDS REVISION, DONE. DONE means built and checked on this computer.
 
@@ -73,7 +73,10 @@ Statuses: NOT STARTED, IN PROGRESS, PENDING, ON HOLD, TESTING, BLOCKED, NEEDS RE
 - DONE: pushed to GitHub, `main` holds the latest version
 - DONE: deployed to Vercel Hobby at https://dentalign-ebon.vercel.app
 - DONE: live site tested as a visitor and a patient, including the real AI assistant
-- PENDING: owner signs in to the live admin area and tries the AI summary
+- DONE: owner confirmed the live admin area works
+- DONE: database password and Gemini key replaced, live site checked again
+- PENDING: try the AI summary button on the live Insights page
+- PENDING: stronger database password before real use
 - NOT STARTED: clinic replaces the sample documents
 
 ## Optional later
